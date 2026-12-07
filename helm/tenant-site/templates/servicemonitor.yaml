@@ -1,0 +1,17 @@
+{{- if and .Values.metrics.serviceMonitor.enabled (.Capabilities.APIVersions.Has "monitoring.coreos.com/v1/ServiceMonitor") }}
+# Tells Prometheus (via the Prometheus Operator) to scrape this site.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "tenant-site.fullname" . }}
+  labels:
+    {{- include "tenant-site.labels" . | nindent 4 }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "tenant-site.selectorLabels" . | nindent 6 }}
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: {{ .Values.metrics.serviceMonitor.interval }}
+{{- end }}

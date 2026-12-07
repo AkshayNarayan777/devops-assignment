@@ -1,0 +1,4 @@
+self-hosted-runner:
+  # Custom label of the self-hosted runner on the Mac that runs k3d.
+  labels:
+    - yotta-local

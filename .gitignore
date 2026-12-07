@@ -1,0 +1,15 @@
+# Generated locally by the scripts
+platform/certs/
+.local-image-tag
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

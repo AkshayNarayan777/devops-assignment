@@ -1,0 +1,145 @@
+# Default values for one tenant website.
+# Per-tenant overrides live in tenants/<tenant>.yaml.
+
+# Tenant name (also the namespace and Helm release name). Required.
+tenant: ""
+
+image:
+  repository: ghcr.io/akshaynarayan777/tenant-site
+  # Set by CI to the git SHA tag (e.g. sha-1a2b3c4). Falls back to appVersion.
+  tag: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+# Used only when autoscaling is disabled.
+replicaCount: 2
+
+site:
+  title: ""            # defaults to "<tenant>'s website"
+  themeColor: "#2563eb"
+
+app:
+  # Version shown on the page and in events. Defaults to the image tag.
+  version: ""
+  # true -> /ready returns 503, so the rollout never becomes healthy.
+  # Used to demonstrate an automatic rollback in CI/CD.
+  simulateFailure: false
+  maxLoadMs: 500
+
+service:
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  className: traefik
+  # cert-manager ClusterIssuer that signs the TLS certificate.
+  clusterIssuer: platform-ca
+  # Redirect http -> https with a Traefik Middleware.
+  forceHttps: true
+  # Domains served by this site. Extra custom domains can also be mapped
+  # at runtime with scripts/add-domain.sh (no redeploy needed).
+  hosts: []
+
+# Small requests so 3 tenants fit on a laptop. HPA percentages are
+# calculated against these *requests*.
+resources:
+  requests:
+    cpu: 100m
+    memory: 96Mi
+  limits:
+    cpu: 300m
+    memory: 192Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 60
+  targetMemoryUtilizationPercentage: 80
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - type: Pods
+          value: 2
+          periodSeconds: 15
+    scaleDown:
+      # Default is 300s; shortened so the demo shows scale-down quickly.
+      stabilizationWindowSeconds: 60
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 30
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+probes:
+  startup:
+    path: /healthz
+    periodSeconds: 2
+    failureThreshold: 30
+  liveness:
+    path: /healthz
+    periodSeconds: 10
+    timeoutSeconds: 2
+    failureThreshold: 3
+  readiness:
+    path: /ready
+    periodSeconds: 5
+    timeoutSeconds: 2
+    failureThreshold: 2
+
+networkPolicy:
+  enabled: true
+  # Where the ingress controller runs (Traefik is bundled with k3s).
+  ingressController:
+    namespace: kube-system
+    podLabels:
+      app.kubernetes.io/name: traefik
+  # Prometheus namespace, allowed to scrape /metrics.
+  monitoringNamespace: monitoring
+  # Kafka runs in Docker outside the cluster, at a fixed IP on the
+  # shared Docker network (see kafka/docker-compose.yaml).
+  kafka:
+    cidr: 172.28.1.10/32
+    port: 9092
+
+metrics:
+  serviceMonitor:
+    enabled: true
+    interval: 15s
+
+events:
+  enabled: true
+  kafkaBootstrap: kafka.platform.svc.cluster.local:9092
+  topic: website-events
+  # false: a Kafka outage is logged but does not fail the deployment.
+  failOnError: false
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+terminationGracePeriodSeconds: 30
+nodeSelector: {}
+tolerations: []

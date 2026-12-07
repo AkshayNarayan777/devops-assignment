@@ -1,0 +1,10 @@
+Website for tenant "{{ .Values.tenant }}" deployed (revision {{ .Release.Revision }}, version {{ include "tenant-site.appVersion" . }}).
+
+URLs:
+{{- range .Values.ingress.hosts }}
+  https://{{ . }}
+{{- end }}
+
+Check it:
+  kubectl get all,ingress,hpa,pdb -n {{ .Release.Namespace }}
+  curl --cacert platform/certs/ca.crt https://{{ first .Values.ingress.hosts }}/api/info

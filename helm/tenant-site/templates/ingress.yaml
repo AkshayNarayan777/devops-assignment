@@ -1,0 +1,53 @@
+{{- if .Values.ingress.enabled }}
+{{- if not .Values.ingress.hosts }}
+{{- fail "ingress.hosts must list at least one domain (e.g. user1.example.com)" }}
+{{- end }}
+{{- if and .Values.ingress.forceHttps (include "tenant-site.hasTraefikCRD" .) }}
+# Redirects http:// to https:// (referenced by the Ingress below and by
+# custom-domain Ingresses created with scripts/add-domain.sh).
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https
+  labels:
+    {{- include "tenant-site.labels" . | nindent 4 }}
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
+---
+{{- end }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "tenant-site.fullname" . }}
+  labels:
+    {{- include "tenant-site.labels" . | nindent 4 }}
+  annotations:
+    # cert-manager sees this and issues a TLS certificate automatically.
+    cert-manager.io/cluster-issuer: {{ .Values.ingress.clusterIssuer | quote }}
+    {{- if and .Values.ingress.forceHttps (include "tenant-site.hasTraefikCRD" .) }}
+    traefik.ingress.kubernetes.io/router.middlewares: {{ include "tenant-site.redirectMiddleware" . }}
+    {{- end }}
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  tls:
+    - secretName: {{ include "tenant-site.fullname" . }}-tls
+      hosts:
+        {{- range .Values.ingress.hosts }}
+        - {{ . | quote }}
+        {{- end }}
+  rules:
+    {{- range .Values.ingress.hosts }}
+    - host: {{ . | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "tenant-site.fullname" $ }}
+                port:
+                  name: http
+    {{- end }}
+{{- end }}

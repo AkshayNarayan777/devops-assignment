@@ -1,0 +1,8 @@
+# Tenant: user1  ->  namespace user1, Helm release user1
+tenant: user1
+site:
+  title: "User One's Bakery"
+  themeColor: "#b45309"
+ingress:
+  hosts:
+    - user1.example.com

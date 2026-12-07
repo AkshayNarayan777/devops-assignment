@@ -1,0 +1,65 @@
+{{- if .Values.events.enabled }}
+{{- /*
+Runs once after every successful install/upgrade (after pods are ready,
+because deployments use --wait). It publishes:
+  WebsiteCreated  on the first install
+  WebsiteUpdated  on later upgrades
+*/}}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "tenant-site.fullname" . }}-event-{{ .Release.Revision }}
+  labels:
+    {{- include "tenant-site.labels" . | nindent 4 }}
+    app.kubernetes.io/component: event-publisher
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: "0"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 120
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        {{- include "tenant-site.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: event-publisher
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: publish
+          image: "{{ .Values.image.repository }}:{{ include "tenant-site.imageTag" . }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["python", "events.py", "--type", {{ if .Release.IsInstall }}"WebsiteCreated"{{ else }}"WebsiteUpdated"{{ end }}]
+          env:
+            - name: TENANT
+              value: {{ include "tenant-site.tenant" . | quote }}
+            - name: APP_VERSION
+              value: {{ include "tenant-site.appVersion" . | quote }}
+            - name: SITE_HOSTS
+              value: {{ join "," .Values.ingress.hosts | quote }}
+            - name: RELEASE_REVISION
+              value: {{ .Release.Revision | quote }}
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: KAFKA_BOOTSTRAP
+              value: {{ .Values.events.kafkaBootstrap | quote }}
+            - name: KAFKA_TOPIC
+              value: {{ .Values.events.topic | quote }}
+            - name: EVENTS_FAIL_ON_ERROR
+              value: {{ .Values.events.failOnError | quote }}
+          resources:
+            {{- toYaml .Values.events.resources | nindent 12 }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+{{- end }}

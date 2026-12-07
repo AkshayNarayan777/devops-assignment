@@ -1,0 +1,59 @@
+# TLS for every website, issued automatically by cert-manager.
+#
+# Locally we cannot prove ownership of example.com to Let's Encrypt, so we
+# run our own small certificate authority (CA):
+#   1. selfsigned-bootstrap  - signs the CA certificate once
+#   2. platform-ca           - the CA; signs one certificate per website
+# Trust platform/certs/ca.crt (exported by the setup script) and curl or the
+# browser will show a valid padlock. In production, swap platform-ca for the
+# letsencrypt-prod issuer at the bottom of this file.
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: selfsigned-bootstrap
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: platform-ca
+  namespace: cert-manager
+spec:
+  isCA: true
+  commonName: Yotta Platform Local CA
+  secretName: platform-ca
+  duration: 8760h # 1 year
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  issuerRef:
+    name: selfsigned-bootstrap
+    kind: ClusterIssuer
+    group: cert-manager.io
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: platform-ca
+spec:
+  ca:
+    secretName: platform-ca
+# ---------------------------------------------------------------------------
+# Production example (not applied locally): real certificates for real
+# domains via the ACME HTTP-01 challenge, served through Traefik.
+#
+# apiVersion: cert-manager.io/v1
+# kind: ClusterIssuer
+# metadata:
+#   name: letsencrypt-prod
+# spec:
+#   acme:
+#     server: https://acme-v02.api.letsencrypt.org/directory
+#     email: platform-team@example.com
+#     privateKeySecretRef:
+#       name: letsencrypt-prod-account-key
+#     solvers:
+#       - http01:
+#           ingress:
+#             ingressClassName: traefik

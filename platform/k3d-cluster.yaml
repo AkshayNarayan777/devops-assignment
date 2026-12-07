@@ -1,0 +1,32 @@
+# Local Kubernetes cluster (k3s inside Docker) for the platform demo.
+# Created by scripts/setup-platform.sh:  k3d cluster create --config platform/k3d-cluster.yaml
+#
+# Why k3d/k3s: built-in NetworkPolicy enforcement, metrics-server (needed by
+# HPA) and Traefik ingress controller, with a small memory footprint.
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: yotta
+servers: 1
+agents: 0
+# Shared Docker network: Kafka (docker compose) joins it too, so pods can
+# reach Kafka at a fixed IP. Created by the setup script before the cluster.
+network: yotta-net
+kubeAPI:
+  hostIP: "127.0.0.1"
+  hostPort: "6550"
+ports:
+  # Host ports 80/443 -> k3d load balancer -> Traefik ingress controller.
+  - port: 80:80
+    nodeFilters:
+      - loadbalancer
+  - port: 443:443
+    nodeFilters:
+      - loadbalancer
+options:
+  k3d:
+    wait: true
+    timeout: "180s"
+  kubeconfig:
+    updateDefaultKubeconfig: true
+    switchCurrentContext: true

@@ -1,0 +1,94 @@
+# kube-prometheus-stack, trimmed for a 16 GB laptop.
+# Installed by scripts/setup-platform.sh into the "monitoring" namespace.
+
+# No Alertmanager for the demo (saves memory); alert rules still evaluate
+# and are visible in Prometheus.
+alertmanager:
+  enabled: false
+
+# k3s runs these control-plane parts inside one process and does not expose
+# them as separate scrape targets; disabling avoids "target down" noise.
+kubeEtcd:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+prometheus:
+  prometheusSpec:
+    retention: 6h
+    scrapeInterval: 15s
+    evaluationInterval: 30s
+    # Pick up ServiceMonitors from every namespace (our tenant charts),
+    # not only ones labelled for this Helm release.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests:
+        cpu: 100m
+        memory: 300Mi
+      limits:
+        memory: 900Mi
+
+grafana:
+  adminUser: admin
+  # Local demo only. In production use an existing Secret / SSO.
+  adminPassword: yotta-admin
+  persistence:
+    enabled: false
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    annotations:
+      cert-manager.io/cluster-issuer: platform-ca
+    hosts:
+      - grafana.example.com
+    tls:
+      - secretName: grafana-tls
+        hosts:
+          - grafana.example.com
+  sidecar:
+    dashboards:
+      enabled: true
+      # Any ConfigMap with this label becomes a dashboard.
+      label: grafana_dashboard
+      labelValue: "1"
+      searchNamespace: ALL
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 300Mi
+
+prometheusOperator:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 200Mi
+
+kube-state-metrics:
+  resources:
+    requests:
+      cpu: 20m
+      memory: 32Mi
+    limits:
+      memory: 128Mi
+
+prometheus-node-exporter:
+  # Docker Desktop's VM does not support the shared root mount node-exporter
+  # asks for by default; without this the pod fails to start.
+  hostRootFsMount:
+    enabled: false
+  resources:
+    requests:
+      cpu: 10m
+      memory: 24Mi
+    limits:
+      memory: 64Mi

@@ -1,0 +1,41 @@
+# Guardrails applied to every tenant namespace ("standard" plan).
+# Sized so one website can run at its HPA maximum (5 pods) plus one extra
+# pod during a rolling update and one short-lived event Job.
+
+resourceQuota:
+  enabled: true
+  hard:
+    requests.cpu: "1"
+    requests.memory: 1Gi
+    limits.cpu: "3"
+    limits.memory: 2Gi
+    pods: "10"
+    services: "5"
+    # Tenants may only be reached through the shared ingress controller.
+    services.loadbalancers: "0"
+    services.nodeports: "0"
+    # Caps how many custom domains (Ingress objects) a tenant can map.
+    count/ingresses.networking.k8s.io: "10"
+    persistentvolumeclaims: "0"
+
+# Defaults for any container that forgets to set requests/limits,
+# so it can still be scheduled under the quota above.
+limitRange:
+  enabled: true
+  default:
+    cpu: 200m
+    memory: 128Mi
+  defaultRequest:
+    cpu: 50m
+    memory: 64Mi
+  max:
+    cpu: "1"
+    memory: 512Mi
+
+networkPolicy:
+  enabled: true
+  # Namespace and pod labels of the cluster DNS (CoreDNS in k3s).
+  dns:
+    namespace: kube-system
+    podLabels:
+      k8s-app: kube-dns

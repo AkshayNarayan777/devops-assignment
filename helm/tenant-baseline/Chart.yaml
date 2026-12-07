@@ -1,0 +1,9 @@
+apiVersion: v2
+name: tenant-baseline
+description: >-
+  Platform-owned guardrails for one tenant namespace: resource quota,
+  default limits, and default-deny network policy. Installed by the platform
+  team when a tenant is onboarded - NOT by the tenant's CI/CD pipeline.
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

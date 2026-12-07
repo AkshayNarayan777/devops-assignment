@@ -1,0 +1,8 @@
+apiVersion: v2
+name: tenant-site
+description: >-
+  One tenant website: Deployment, Service, TLS Ingress, HPA, PDB,
+  NetworkPolicies, ServiceMonitor and a Kafka "WebsiteCreated" event hook.
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

@@ -1,0 +1,11 @@
+# Tenant: user3  ->  namespace user3, Helm release user3
+# Example of per-tenant tuning: a smaller site with a lower scaling ceiling.
+tenant: user3
+site:
+  title: "User Three's Blog"
+  themeColor: "#7c3aed"
+ingress:
+  hosts:
+    - user3.example.com
+autoscaling:
+  maxReplicas: 4
