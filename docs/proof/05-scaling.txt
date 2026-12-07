@@ -1,0 +1,115 @@
+$ kubectl --context k3d-yotta get hpa -A
+NAMESPACE   NAME    REFERENCE          TARGETS                        MINPODS   MAXPODS   REPLICAS   AGE
+user1       user1   Deployment/user1   cpu: 2%/60%, memory: 45%/80%   2         5         2          9h
+user2       user2   Deployment/user2   cpu: 1%/60%, memory: 44%/80%   2         5         2          9h
+user3       user3   Deployment/user3   cpu: 1%/60%, memory: 44%/80%   2         4         2          9h
+
+$ kubectl --context k3d-yotta top pods -A -l app.kubernetes.io/component=web
+NAMESPACE   NAME                     CPU(cores)   MEMORY(bytes)   
+user1       user1-7b67df9f7c-7n4jj   2m           43Mi            
+user1       user1-7b67df9f7c-v7mqb   2m           43Mi            
+user2       user2-7894f98dc6-cfmqj   1m           42Mi            
+user2       user2-7894f98dc6-w7dc7   2m           42Mi            
+user3       user3-6848585b87-5rrj6   1m           42Mi            
+user3       user3-6848585b87-t24qq   2m           42Mi            
+
+$ kubectl --context k3d-yotta describe hpa user1 -n user1
+Name:                     user1
+Namespace:                user1
+Labels:                   app.kubernetes.io/instance=user1
+                          app.kubernetes.io/managed-by=Helm
+                          app.kubernetes.io/name=tenant-site
+                          app.kubernetes.io/version=sha-a9a4e61
+                          helm.sh/chart=tenant-site-1.0.0
+                          platform.yotta/tenant=user1
+Annotations:              autoscaling.alpha.kubernetes.io/behavior:
+                            {"ScaleUp":{"StabilizationWindowSeconds":0,"SelectPolicy":"Max","Policies":[{"Type":"Pods","Value":2,"PeriodSeconds":15}],"Tolerance":null...
+                          autoscaling.alpha.kubernetes.io/conditions:
+                            [{"type":"AbleToScale","status":"True","lastTransitionTime":"2026-12-07T07:46:20Z","reason":"ReadyForNewScale","message":"recommended size...
+                          autoscaling.alpha.kubernetes.io/current-metrics:
+                            [{"type":"Resource","resource":{"name":"cpu","currentAverageUtilization":2,"currentAverageValue":"2m"}},{"type":"Resource","resource":{"na...
+                          autoscaling.alpha.kubernetes.io/metrics: [{"type":"Resource","resource":{"name":"memory","targetAverageUtilization":80}}]
+                          meta.helm.sh/release-name: user1
+                          meta.helm.sh/release-namespace: user1
+CreationTimestamp:        Mon, 07 Dec 2026 13:16:05 +0530
+Reference:                Deployment/user1
+Target CPU utilization:   60%
+Current CPU utilization:  2%
+Min replicas:             2
+Max replicas:             5
+Deployment pods:          2 current / 2 desired
+Events:
+  Type     Reason                   Age                    From                       Message
+  ----     ------                   ----                   ----                       -------
+  Warning  FailedGetResourceMetric  5h15m (x3 over 7h37m)  horizontal-pod-autoscaler  failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Normal   SuccessfulRescale        7m20s                  horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale        7m5s                   horizontal-pod-autoscaler  New size: 5; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale        3m35s                  horizontal-pod-autoscaler  New size: 4; reason: All metrics below target
+  Normal   SuccessfulRescale        3m5s                   horizontal-pod-autoscaler  New size: 3; reason: All metrics below target
+  Normal   SuccessfulRescale        2m5s                   horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
+
+$ kubectl --context k3d-yotta describe hpa user2 -n user2
+Name:                     user2
+Namespace:                user2
+Labels:                   app.kubernetes.io/instance=user2
+                          app.kubernetes.io/managed-by=Helm
+                          app.kubernetes.io/name=tenant-site
+                          app.kubernetes.io/version=sha-6048284
+                          helm.sh/chart=tenant-site-1.0.0
+                          platform.yotta/tenant=user2
+Annotations:              autoscaling.alpha.kubernetes.io/behavior:
+                            {"ScaleUp":{"StabilizationWindowSeconds":0,"SelectPolicy":"Max","Policies":[{"Type":"Pods","Value":2,"PeriodSeconds":15}],"Tolerance":null...
+                          autoscaling.alpha.kubernetes.io/conditions:
+                            [{"type":"AbleToScale","status":"True","lastTransitionTime":"2026-12-07T07:46:32Z","reason":"ReadyForNewScale","message":"recommended size...
+                          autoscaling.alpha.kubernetes.io/current-metrics:
+                            [{"type":"Resource","resource":{"name":"cpu","currentAverageUtilization":1,"currentAverageValue":"1m"}},{"type":"Resource","resource":{"na...
+                          autoscaling.alpha.kubernetes.io/metrics: [{"type":"Resource","resource":{"name":"memory","targetAverageUtilization":80}}]
+                          meta.helm.sh/release-name: user2
+                          meta.helm.sh/release-namespace: user2
+CreationTimestamp:        Mon, 07 Dec 2026 13:16:17 +0530
+Reference:                Deployment/user2
+Target CPU utilization:   60%
+Current CPU utilization:  1%
+Min replicas:             2
+Max replicas:             5
+Deployment pods:          2 current / 2 desired
+Events:
+  Type     Reason                        Age                    From                       Message
+  ----     ------                        ----                   ----                       -------
+  Warning  FailedGetResourceMetric       5h16m (x2 over 7h37m)  horizontal-pod-autoscaler  failed to get memory utilization: did not receive metrics for targeted pods (pods might be unready)
+  Warning  FailedComputeMetricsReplicas  5h16m (x2 over 7h37m)  horizontal-pod-autoscaler  invalid metrics (2 invalid out of 2), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Warning  FailedGetResourceMetric       15m (x6 over 7h37m)    horizontal-pod-autoscaler  failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+
+$ kubectl --context k3d-yotta describe hpa user3 -n user3
+Name:                     user3
+Namespace:                user3
+Labels:                   app.kubernetes.io/instance=user3
+                          app.kubernetes.io/managed-by=Helm
+                          app.kubernetes.io/name=tenant-site
+                          app.kubernetes.io/version=sha-a9a4e61
+                          helm.sh/chart=tenant-site-1.0.0
+                          platform.yotta/tenant=user3
+Annotations:              autoscaling.alpha.kubernetes.io/behavior:
+                            {"ScaleUp":{"StabilizationWindowSeconds":0,"SelectPolicy":"Max","Policies":[{"Type":"Pods","Value":2,"PeriodSeconds":15}],"Tolerance":null...
+                          autoscaling.alpha.kubernetes.io/conditions:
+                            [{"type":"AbleToScale","status":"True","lastTransitionTime":"2026-12-07T17:35:21Z","reason":"ReadyForNewScale","message":"recommended size...
+                          autoscaling.alpha.kubernetes.io/current-metrics:
+                            [{"type":"Resource","resource":{"name":"cpu","currentAverageUtilization":1,"currentAverageValue":"1m"}},{"type":"Resource","resource":{"na...
+                          autoscaling.alpha.kubernetes.io/metrics: [{"type":"Resource","resource":{"name":"memory","targetAverageUtilization":80}}]
+                          meta.helm.sh/release-name: user3
+                          meta.helm.sh/release-namespace: user3
+CreationTimestamp:        Mon, 07 Dec 2026 13:16:29 +0530
+Reference:                Deployment/user3
+Target CPU utilization:   60%
+Current CPU utilization:  1%
+Min replicas:             2
+Max replicas:             4
+Deployment pods:          2 current / 2 desired
+Events:
+  Type     Reason                        Age                    From                       Message
+  ----     ------                        ----                   ----                       -------
+  Warning  FailedGetResourceMetric       5h16m (x2 over 7h37m)  horizontal-pod-autoscaler  failed to get memory utilization: did not receive metrics for targeted pods (pods might be unready)
+  Warning  FailedComputeMetricsReplicas  5h16m (x2 over 7h37m)  horizontal-pod-autoscaler  invalid metrics (2 invalid out of 2), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Warning  FailedGetResourceMetric       5h15m (x5 over 9h)     horizontal-pod-autoscaler  failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Warning  FailedGetScale                7m24s (x8 over 8h)     horizontal-pod-autoscaler  Unauthorized
+

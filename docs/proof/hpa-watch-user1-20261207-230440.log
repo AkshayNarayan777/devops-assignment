@@ -1,0 +1,167 @@
+===== 23:04:40 =====
+user1   Deployment/user1   cpu: 2%/60%, memory: 44%/80%   2     5     2     9h
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  top user1-7b67df9f7c-7n4jj               cpu=2m     mem=42Mi
+  top user1-7b67df9f7c-v7mqb               cpu=2m     mem=42Mi
+===== 23:04:51 =====
+user1   Deployment/user1   cpu: 2%/60%, memory: 44%/80%   2     5     2     9h
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  top user1-7b67df9f7c-7n4jj               cpu=15m    mem=43Mi
+  top user1-7b67df9f7c-v7mqb               cpu=24m    mem=43Mi
+===== 23:05:02 =====
+user1   Deployment/user1   cpu: 19%/60%, memory: 45%/80%   2     5     2     9h
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  top user1-7b67df9f7c-7n4jj               cpu=15m    mem=43Mi
+  top user1-7b67df9f7c-v7mqb               cpu=24m    mem=43Mi
+===== 23:05:12 =====
+user1   Deployment/user1   cpu: 301%/60%, memory: 45%/80%   2     5     2     9h
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-s9g7n                   0/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  user1-7b67df9f7c-zw8vd                   0/1      Running
+  top user1-7b67df9f7c-7n4jj               cpu=301m   mem=43Mi
+  top user1-7b67df9f7c-v7mqb               cpu=301m   mem=43Mi
+===== 23:05:23 =====
+user1   Deployment/user1   cpu: 301%/60%, memory: 45%/80%   2     5     2     9h
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-s9g7n                   1/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  user1-7b67df9f7c-zw8vd                   1/1      Running
+  top user1-7b67df9f7c-7n4jj               cpu=300m   mem=43Mi
+  top user1-7b67df9f7c-s9g7n               cpu=238m   mem=43Mi
+  top user1-7b67df9f7c-v7mqb               cpu=299m   mem=43Mi
+  top user1-7b67df9f7c-zw8vd               cpu=285m   mem=43Mi
+===== 23:05:33 =====
+user1   Deployment/user1   cpu: 299%/60%, memory: 45%/80%   2     5     4     9h
+  user1-7b67df9f7c-74h7x                   1/1      Running
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-s9g7n                   1/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  user1-7b67df9f7c-zw8vd                   1/1      Running
+  top user1-7b67df9f7c-7n4jj               cpu=300m   mem=43Mi
+  top user1-7b67df9f7c-s9g7n               cpu=238m   mem=43Mi
+  top user1-7b67df9f7c-v7mqb               cpu=299m   mem=43Mi
+  top user1-7b67df9f7c-zw8vd               cpu=285m   mem=43Mi
+===== 23:05:44 =====
+user1   Deployment/user1   cpu: 295%/60%, memory: 45%/80%   2     5     5     9h
+  user1-7b67df9f7c-74h7x                   1/1      Running
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-s9g7n                   1/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  user1-7b67df9f7c-zw8vd                   1/1      Running
+  top user1-7b67df9f7c-74h7x               cpu=293m   mem=43Mi
+  top user1-7b67df9f7c-7n4jj               cpu=292m   mem=43Mi
+  top user1-7b67df9f7c-s9g7n               cpu=291m   mem=43Mi
+  top user1-7b67df9f7c-v7mqb               cpu=300m   mem=43Mi
+  top user1-7b67df9f7c-zw8vd               cpu=299m   mem=43Mi
+===== 23:05:54 =====
+user1   Deployment/user1   cpu: 295%/60%, memory: 45%/80%   2     5     5     9h
+  user1-7b67df9f7c-74h7x                   1/1      Running
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-s9g7n                   1/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  user1-7b67df9f7c-zw8vd                   1/1      Running
+  top user1-7b67df9f7c-74h7x               cpu=294m   mem=43Mi
+  top user1-7b67df9f7c-7n4jj               cpu=301m   mem=43Mi
+  top user1-7b67df9f7c-s9g7n               cpu=300m   mem=43Mi
+  top user1-7b67df9f7c-v7mqb               cpu=297m   mem=43Mi
+  top user1-7b67df9f7c-zw8vd               cpu=298m   mem=43Mi
+===== 23:06:05 =====
+user1   Deployment/user1   cpu: 299%/60%, memory: 45%/80%   2     5     5     9h
+  user1-7b67df9f7c-74h7x                   1/1      Running
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-s9g7n                   1/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  user1-7b67df9f7c-zw8vd                   1/1      Running
+  top user1-7b67df9f7c-74h7x               cpu=294m   mem=43Mi
+  top user1-7b67df9f7c-7n4jj               cpu=301m   mem=43Mi
+  top user1-7b67df9f7c-s9g7n               cpu=300m   mem=43Mi
+  top user1-7b67df9f7c-v7mqb               cpu=297m   mem=43Mi
+  top user1-7b67df9f7c-zw8vd               cpu=298m   mem=43Mi
+===== 23:06:16 =====
+user1   Deployment/user1   cpu: 291%/60%, memory: 45%/80%   2     5     5     9h
+  user1-7b67df9f7c-74h7x                   1/1      Running
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-s9g7n                   1/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  user1-7b67df9f7c-zw8vd                   1/1      Running
+  top user1-7b67df9f7c-74h7x               cpu=296m   mem=43Mi
+  top user1-7b67df9f7c-7n4jj               cpu=292m   mem=43Mi
+  top user1-7b67df9f7c-s9g7n               cpu=290m   mem=43Mi
+  top user1-7b67df9f7c-v7mqb               cpu=291m   mem=43Mi
+  top user1-7b67df9f7c-zw8vd               cpu=288m   mem=43Mi
+===== 23:06:26 =====
+user1   Deployment/user1   cpu: 299%/60%, memory: 45%/80%   2     5     5     9h
+  user1-7b67df9f7c-74h7x                   1/1      Running
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-s9g7n                   1/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  user1-7b67df9f7c-zw8vd                   1/1      Running
+  top user1-7b67df9f7c-74h7x               cpu=297m   mem=43Mi
+  top user1-7b67df9f7c-7n4jj               cpu=301m   mem=43Mi
+  top user1-7b67df9f7c-s9g7n               cpu=301m   mem=43Mi
+  top user1-7b67df9f7c-v7mqb               cpu=301m   mem=43Mi
+  top user1-7b67df9f7c-zw8vd               cpu=298m   mem=43Mi
+===== 23:06:37 =====
+user1   Deployment/user1   cpu: 299%/60%, memory: 45%/80%   2     5     5     9h
+  user1-7b67df9f7c-74h7x                   1/1      Running
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-s9g7n                   1/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  user1-7b67df9f7c-zw8vd                   1/1      Running
+  top user1-7b67df9f7c-74h7x               cpu=298m   mem=43Mi
+  top user1-7b67df9f7c-7n4jj               cpu=297m   mem=43Mi
+  top user1-7b67df9f7c-s9g7n               cpu=300m   mem=43Mi
+  top user1-7b67df9f7c-v7mqb               cpu=297m   mem=43Mi
+  top user1-7b67df9f7c-zw8vd               cpu=298m   mem=43Mi
+===== 23:06:47 =====
+user1   Deployment/user1   cpu: 298%/60%, memory: 45%/80%   2     5     5     9h
+  user1-7b67df9f7c-74h7x                   1/1      Running
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-s9g7n                   1/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  user1-7b67df9f7c-zw8vd                   1/1      Running
+  top user1-7b67df9f7c-74h7x               cpu=298m   mem=43Mi
+  top user1-7b67df9f7c-7n4jj               cpu=297m   mem=43Mi
+  top user1-7b67df9f7c-s9g7n               cpu=300m   mem=43Mi
+  top user1-7b67df9f7c-v7mqb               cpu=297m   mem=43Mi
+  top user1-7b67df9f7c-zw8vd               cpu=298m   mem=43Mi
+===== 23:06:58 =====
+user1   Deployment/user1   cpu: 295%/60%, memory: 45%/80%   2     5     5     9h
+  user1-7b67df9f7c-74h7x                   1/1      Running
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-s9g7n                   1/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  user1-7b67df9f7c-zw8vd                   1/1      Running
+  top user1-7b67df9f7c-74h7x               cpu=294m   mem=43Mi
+  top user1-7b67df9f7c-7n4jj               cpu=296m   mem=43Mi
+  top user1-7b67df9f7c-s9g7n               cpu=294m   mem=43Mi
+  top user1-7b67df9f7c-v7mqb               cpu=296m   mem=43Mi
+  top user1-7b67df9f7c-zw8vd               cpu=299m   mem=43Mi
+===== 23:07:09 =====
+user1   Deployment/user1   cpu: 295%/60%, memory: 45%/80%   2     5     5     9h
+  user1-7b67df9f7c-74h7x                   1/1      Running
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-s9g7n                   1/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  user1-7b67df9f7c-zw8vd                   1/1      Running
+  top user1-7b67df9f7c-74h7x               cpu=300m   mem=43Mi
+  top user1-7b67df9f7c-7n4jj               cpu=300m   mem=43Mi
+  top user1-7b67df9f7c-s9g7n               cpu=300m   mem=43Mi
+  top user1-7b67df9f7c-v7mqb               cpu=299m   mem=43Mi
+  top user1-7b67df9f7c-zw8vd               cpu=300m   mem=43Mi
+===== 23:07:19 =====
+user1   Deployment/user1   cpu: 299%/60%, memory: 45%/80%   2     5     5     9h
+  user1-7b67df9f7c-74h7x                   1/1      Running
+  user1-7b67df9f7c-7n4jj                   1/1      Running
+  user1-7b67df9f7c-s9g7n                   1/1      Running
+  user1-7b67df9f7c-v7mqb                   1/1      Running
+  user1-7b67df9f7c-zw8vd                   1/1      Running
+  top user1-7b67df9f7c-74h7x               cpu=300m   mem=43Mi
+  top user1-7b67df9f7c-7n4jj               cpu=300m   mem=43Mi
+  top user1-7b67df9f7c-s9g7n               cpu=300m   mem=43Mi
+  top user1-7b67df9f7c-v7mqb               cpu=299m   mem=43Mi
+  top user1-7b67df9f7c-zw8vd               cpu=300m   mem=43Mi

@@ -1,0 +1,72 @@
+$ kubectl --context k3d-yotta get all -n user1
+NAME                         READY   STATUS    RESTARTS   AGE
+pod/user1-7b67df9f7c-7n4jj   1/1     Running   0          5h15m
+pod/user1-7b67df9f7c-v7mqb   1/1     Running   0          5h15m
+
+NAME            TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/user1   ClusterIP   10.43.137.135   <none>        80/TCP    9h
+
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/user1   2/2     2            2           9h
+
+NAME                               DESIRED   CURRENT   READY   AGE
+replicaset.apps/user1-54b45d4f98   0         0         0       7h37m
+replicaset.apps/user1-656fdb88db   0         0         0       12m
+replicaset.apps/user1-777c68d454   0         0         0       9h
+replicaset.apps/user1-7b67df9f7c   2         2         2       5h15m
+
+NAME                                        REFERENCE          TARGETS                        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/user1   Deployment/user1   cpu: 1%/60%, memory: 45%/80%   2         5         2          9h
+
+$ kubectl --context k3d-yotta get ingress,certificate -n user1
+NAME                                                      CLASS     HOSTS                    ADDRESS      PORTS     AGE
+ingress.networking.k8s.io/domain-shop-user1-example-com   traefik   shop.user1.example.com   172.28.0.3   80, 443   5h49m
+ingress.networking.k8s.io/user1                           traefik   user1.example.com        172.28.0.3   80, 443   9h
+
+NAME                                                            READY   SECRET                              AGE
+certificate.cert-manager.io/domain-shop-user1-example-com-tls   True    domain-shop-user1-example-com-tls   5h49m
+certificate.cert-manager.io/user1-tls                           True    user1-tls                           9h
+
+$ kubectl --context k3d-yotta get hpa,pdb -n user1
+NAME                                        REFERENCE          TARGETS                        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/user1   Deployment/user1   cpu: 1%/60%, memory: 45%/80%   2         5         2          9h
+
+NAME                               MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/user1   1               N/A               1                     9h
+
+$ kubectl --context k3d-yotta get networkpolicy -n user1
+NAME                             POD-SELECTOR                                                                                          AGE
+allow-dns-egress                 <none>                                                                                                9h
+default-deny-all                 <none>                                                                                                9h
+user1-allow-ingress-controller   app.kubernetes.io/component=web,app.kubernetes.io/instance=user1,app.kubernetes.io/name=tenant-site   9h
+user1-allow-kafka-egress         app.kubernetes.io/instance=user1,app.kubernetes.io/name=tenant-site                                   9h
+user1-allow-prometheus           app.kubernetes.io/component=web,app.kubernetes.io/instance=user1,app.kubernetes.io/name=tenant-site   9h
+
+$ kubectl --context k3d-yotta describe resourcequota -n user1
+Name:                              tenant-quota
+Namespace:                         user1
+Resource                           Used   Hard
+--------                           ----   ----
+count/ingresses.networking.k8s.io  2      10
+limits.cpu                         600m   3
+limits.memory                      384Mi  2Gi
+persistentvolumeclaims             0      0
+pods                               2      10
+requests.cpu                       200m   1
+requests.memory                    192Mi  1Gi
+services                           1      5
+services.loadbalancers             0      0
+services.nodeports                 0      0
+
+$ kubectl --context k3d-yotta get limitrange -n user1 -o wide
+NAME              CREATED AT
+tenant-defaults   2026-12-07T07:46:02Z
+
+$ helm --kube-context k3d-yotta history user1 -n user1
+REVISION	UPDATED                 	STATUS    	CHART            	APP VERSION	DESCRIPTION                                                                                                 
+1       	Mon Dec  7 13:16:04 2026	superseded	tenant-site-1.0.0	1.0.0      	Install complete                                                                                            
+2       	Mon Dec  7 15:34:34 2026	superseded	tenant-site-1.0.0	1.0.0      	Upgrade complete                                                                                            
+3       	Mon Dec  7 17:56:52 2026	superseded	tenant-site-1.0.0	1.0.0      	Upgrade complete                                                                                            
+4       	Mon Dec  7 22:59:26 2026	failed    	tenant-site-1.0.0	1.0.0      	Upgrade "user1" failed: resource Deployment/user1/user1 not ready. status: InProgress, message: Updated: ...
+5       	Mon Dec  7 23:01:27 2026	deployed  	tenant-site-1.0.0	1.0.0      	Rollback to 3                                                                                               
+

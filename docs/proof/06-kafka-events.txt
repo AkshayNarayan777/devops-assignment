@@ -1,0 +1,72 @@
+$ scripts/kafka-consume.sh
+==> Events on topic 'website-events' (key = tenant)
+Partition:2 | Offset:0 | user2 | {"id": "5501bfb8-dc2b-462e-be62-8f144278e677", "type": "WebsiteCreated", "source": "platform/tenant-site", "time": "2026-12-07T07:46:21.133709+00:00", "tenant": "user2", "version": "local-20261207-131531", "data": {"namespace": "user2", "release_revision": "1", "hosts": ["user2.example.com"]}}
+Partition:2 | Offset:1 | user3 | {"id": "8645abd4-46d7-4fd6-a88f-b8b3b5b1f414", "type": "WebsiteCreated", "source": "platform/tenant-site", "time": "2026-12-07T07:46:34.027907+00:00", "tenant": "user3", "version": "local-20261207-131531", "data": {"namespace": "user3", "release_revision": "1", "hosts": ["user3.example.com"]}}
+Partition:2 | Offset:2 | user2 | {"id": "353b0882-36e4-40c4-ab8c-fc2343b5ff10", "type": "WebsiteUpdated", "source": "platform/tenant-site", "time": "2026-12-07T10:04:57.069582+00:00", "tenant": "user2", "version": "local-20261207-153409", "data": {"namespace": "user2", "release_revision": "2", "hosts": ["user2.example.com"]}}
+Partition:2 | Offset:3 | user3 | {"id": "3443e6ea-7ba3-438b-8831-ea48fa8f01a2", "type": "WebsiteUpdated", "source": "platform/tenant-site", "time": "2026-12-07T10:05:09.080913+00:00", "tenant": "user3", "version": "local-20261207-153409", "data": {"namespace": "user3", "release_revision": "2", "hosts": ["user3.example.com"]}}
+Partition:2 | Offset:4 | user2 | {"id": "408691d3-a1fb-47a2-bca5-dcb2a76dd733", "type": "WebsiteUpdated", "source": "platform/tenant-site", "time": "2026-12-07T12:25:32.743066+00:00", "tenant": "user2", "version": "sha-a9a4e61", "data": {"namespace": "user2", "release_revision": "3", "hosts": ["user2.example.com"]}}
+Partition:2 | Offset:5 | user2 | {"id":"217db2a2-4056-4142-bc87-de1b8045590a","type":"DeploymentSucceeded","source":"ci/github-actions","time":"2026-12-07T12:25:39Z","tenant":"user2","version":"sha-a9a4e61","data":{"message":"helm revision 3 is live","git_ref":"main","git_sha":"a9a4e618a3dde7abbe7591b053898626d96f5b9e","actor":"AkshayNarayan777","run_url":"https://github.com/AkshayNarayan777/devops-assignment/actions/runs/47816923015"}}
+Partition:2 | Offset:6 | user3 | {"id": "8daf3894-f7a7-48c4-ae31-468ef39a32ba", "type": "WebsiteUpdated", "source": "platform/tenant-site", "time": "2026-12-07T12:26:17.133515+00:00", "tenant": "user3", "version": "sha-a9a4e61", "data": {"namespace": "user3", "release_revision": "3", "hosts": ["user3.example.com"]}}
+Partition:2 | Offset:7 | user3 | {"id":"b5352e01-c013-41d8-8f43-02e1065f98eb","type":"DeploymentSucceeded","source":"ci/github-actions","time":"2026-12-07T12:26:24Z","tenant":"user3","version":"sha-a9a4e61","data":{"message":"helm revision 3 is live","git_ref":"main","git_sha":"a9a4e618a3dde7abbe7591b053898626d96f5b9e","actor":"AkshayNarayan777","run_url":"https://github.com/AkshayNarayan777/devops-assignment/actions/runs/47816923015"}}
+Partition:2 | Offset:8 | user2 | {"id": "60291d4f-7f2b-4319-b419-6fbadaa39c1c", "type": "WebsiteUpdated", "source": "platform/tenant-site", "time": "2026-12-07T17:26:45.341872+00:00", "tenant": "user2", "version": "sha-6048284", "data": {"namespace": "user2", "release_revision": "4", "hosts": ["user2.example.com"]}}
+Partition:2 | Offset:9 | user2 | {"id":"f471e111-dac6-4434-94af-1ddfd2ce4501","type":"DeploymentSucceeded","source":"ci/github-actions","time":"2026-12-07T17:26:50Z","tenant":"user2","version":"sha-6048284","data":{"message":"helm revision 4 is live","git_ref":"tenant/user2","git_sha":"60482841320914bcd25315748543ea8b30d41a95","actor":"AkshayNarayan777","run_url":"https://github.com/AkshayNarayan777/devops-assignment/actions/runs/47878499241"}}
+Partition:0 | Offset:0 | user1 | {"id": "8d051cc6-efbf-458d-949f-92e4ba14942d", "type": "WebsiteCreated", "source": "platform/tenant-site", "time": "2026-12-07T07:46:09.136449+00:00", "tenant": "user1", "version": "local-20261207-131531", "data": {"namespace": "user1", "release_revision": "1", "hosts": ["user1.example.com"]}}
+Partition:0 | Offset:1 | user1 | {"id": "13c83ffc-9a49-4b12-aa6a-002d5e3b1352", "type": "WebsiteUpdated", "source": "platform/tenant-site", "time": "2026-12-07T10:04:44.071618+00:00", "tenant": "user1", "version": "local-20261207-153409", "data": {"namespace": "user1", "release_revision": "2", "hosts": ["user1.example.com"]}}
+Partition:0 | Offset:2 | user1 | {"id": "abbabfe4-acad-48b3-95f7-4bea0bd0f3cc", "type": "WebsiteUpdated", "source": "platform/tenant-site", "time": "2026-12-07T12:27:02.447309+00:00", "tenant": "user1", "version": "sha-a9a4e61", "data": {"namespace": "user1", "release_revision": "3", "hosts": ["user1.example.com"]}}
+Partition:0 | Offset:3 | user1 | {"id":"667f4593-c1ac-47ac-93c1-9748f54d1ee6","type":"DeploymentSucceeded","source":"ci/github-actions","time":"2026-12-07T12:27:09Z","tenant":"user1","version":"sha-a9a4e61","data":{"message":"helm revision 3 is live","git_ref":"main","git_sha":"a9a4e618a3dde7abbe7591b053898626d96f5b9e","actor":"AkshayNarayan777","run_url":"https://github.com/AkshayNarayan777/devops-assignment/actions/runs/47816923015"}}
+Partition:0 | Offset:4 | user1 | {"id":"1fde428d-b6da-4520-b495-9c4402d0b6d4","type":"DeploymentRolledBack","source":"ci/github-actions","time":"2026-12-07T17:31:28Z","tenant":"user1","version":"sha-a9a4e61","data":{"message":"release sha-a9a4e61 failed and was rolled back; live version is sha-a9a4e61","git_ref":"main","git_sha":"a9a4e618a3dde7abbe7591b053898626d96f5b9e","actor":"AkshayNarayan777","run_url":"https://github.com/AkshayNarayan777/devops-assignment/actions/runs/47879157285"}}
+[2026-12-07 17:42:42,208] ERROR Error processing message, terminating consumer process:  (org.apache.kafka.tools.consumer.ConsoleConsumer)
+org.apache.kafka.common.errors.TimeoutException
+Processed a total of 15 messages
+
+$ docker logs event-verifier --tail 50
+2026-12-07 09:36:43,191 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 09:41:43,339 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 09:46:43,373 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 09:51:43,446 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 09:56:43,528 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 10:02:07,673 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 10:04:45,108 OK  WebsiteUpdated         tenant=user1  version=local-20261207-153409 offset=1 id=13c83ffc-9a49-4b12-aa6a-002d5e3b1352
+2026-12-07 10:04:58,186 OK  WebsiteUpdated         tenant=user2  version=local-20261207-153409 offset=2 id=353b0882-36e4-40c4-ab8c-fc2343b5ff10
+2026-12-07 10:05:10,282 OK  WebsiteUpdated         tenant=user3  version=local-20261207-153409 offset=3 id=3443e6ea-7ba3-438b-8831-ea48fa8f01a2
+2026-12-07 10:07:08,058 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 10:12:08,287 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 10:17:08,680 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 11:09:25,516 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 11:14:25,788 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 11:18:46,694 Task <kafka.net.selector.Task object at 0xffffa6af6bd0> ran for 0.236s (>0.100s threshold). It is blocking the event loop -- likely a tight sync loop inside a coroutine. Other pollers will time out.
+2026-12-07 11:19:26,113 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 11:22:10,394 Task <kafka.net.selector.Task object at 0xffffa6af5cd0> ran for 0.102s (>0.100s threshold). It is blocking the event loop -- likely a tight sync loop inside a coroutine. Other pollers will time out.
+2026-12-07 11:42:22,861 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 11:47:23,323 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 11:52:23,799 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 11:57:23,805 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 12:02:24,002 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 12:07:24,044 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 12:12:24,337 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 12:17:24,429 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 12:22:24,781 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 12:22:41,068 Task <kafka.net.selector.Task object at 0xffffa6a952e0> ran for 0.164s (>0.100s threshold). It is blocking the event loop -- likely a tight sync loop inside a coroutine. Other pollers will time out.
+2026-12-07 12:25:34,268 OK  WebsiteUpdated         tenant=user2  version=sha-a9a4e61  offset=4 id=408691d3-a1fb-47a2-bca5-dcb2a76dd733
+2026-12-07 12:25:42,111 OK  DeploymentSucceeded    tenant=user2  version=sha-a9a4e61  offset=5 id=217db2a2-4056-4142-bc87-de1b8045590a
+2026-12-07 12:26:18,569 OK  WebsiteUpdated         tenant=user3  version=sha-a9a4e61  offset=6 id=8daf3894-f7a7-48c4-ae31-468ef39a32ba
+2026-12-07 12:26:26,914 OK  DeploymentSucceeded    tenant=user3  version=sha-a9a4e61  offset=7 id=b5352e01-c013-41d8-8f43-02e1065f98eb
+2026-12-07 12:27:04,053 OK  WebsiteUpdated         tenant=user1  version=sha-a9a4e61  offset=2 id=abbabfe4-acad-48b3-95f7-4bea0bd0f3cc
+2026-12-07 12:27:11,662 OK  DeploymentSucceeded    tenant=user1  version=sha-a9a4e61  offset=3 id=667f4593-c1ac-47ac-93c1-9748f54d1ee6
+2026-12-07 12:27:25,226 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 13:03:43,344 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 14:26:35,434 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 16:06:40,542 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 17:16:43,105 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 17:21:43,548 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 17:25:11,162 Task <kafka.net.selector.Task object at 0xffffa6af9c10> ran for 0.149s (>0.100s threshold). It is blocking the event loop -- likely a tight sync loop inside a coroutine. Other pollers will time out.
+2026-12-07 17:25:11,999 Task <kafka.net.selector.Task object at 0xffffa6a952e0> ran for 0.144s (>0.100s threshold). It is blocking the event loop -- likely a tight sync loop inside a coroutine. Other pollers will time out.
+2026-12-07 17:26:43,684 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 17:26:46,754 OK  WebsiteUpdated         tenant=user2  version=sha-6048284  offset=8 id=60291d4f-7f2b-4319-b419-6fbadaa39c1c
+2026-12-07 17:26:54,610 OK  DeploymentSucceeded    tenant=user2  version=sha-6048284  offset=9 id=f471e111-dac6-4434-94af-1ddfd2ce4501
+2026-12-07 17:31:30,684 OK  DeploymentRolledBack   tenant=user1  version=sha-a9a4e61  offset=4 id=1fde428d-b6da-4520-b495-9c4402d0b6d4
+2026-12-07 17:31:43,751 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 17:32:29,260 Task <kafka.net.selector.Task object at 0xffffa6a952e0> ran for 0.102s (>0.100s threshold). It is blocking the event loop -- likely a tight sync loop inside a coroutine. Other pollers will time out.
+2026-12-07 17:34:28,839 Task <kafka.net.selector.Task object at 0xffffa6af9730> ran for 0.108s (>0.100s threshold). It is blocking the event loop -- likely a tight sync loop inside a coroutine. Other pollers will time out.
+2026-12-07 17:36:43,941 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-07 17:41:43,989 Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)

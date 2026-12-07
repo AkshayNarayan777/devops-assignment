@@ -1,0 +1,6 @@
+# From namespace netpol-test, call user2's Service directly (expected: timeout = BLOCKED)
+curl: (7) Failed to connect to user2.user2.svc.cluster.local port 80 after 3 ms: Could not connect to server
+BLOCKED by NetworkPolicy (expected)
+
+# Same pod, through the ingress controller (expected: 200 = ALLOWED)
+HTTP 200

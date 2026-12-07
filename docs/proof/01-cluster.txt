@@ -1,0 +1,35 @@
+$ kubectl --context k3d-yotta get nodes -o wide
+NAME                 STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION      CONTAINER-RUNTIME
+k3d-yotta-server-0   Ready    control-plane   10h   v1.35.5+k3s1   172.28.0.3    <none>        K3s v1.35.5+k3s1   5.10.104-linuxkit   containerd://2.2.3-k3s1
+
+$ kubectl --context k3d-yotta get namespaces -L platform.yotta/tenant,pod-security.kubernetes.io/enforce
+NAME              STATUS   AGE   TENANT   ENFORCE
+cert-manager      Active   10h            
+default           Active   10h            
+kube-node-lease   Active   10h            
+kube-public       Active   10h            
+kube-system       Active   10h            
+monitoring        Active   9h             
+platform          Active   9h             
+user1             Active   9h    user1    restricted
+user2             Active   9h    user2    restricted
+user3             Active   9h    user3    restricted
+
+$ kubectl --context k3d-yotta get clusterissuer
+NAME                   READY   AGE
+platform-ca            True    10h
+selfsigned-bootstrap   True    10h
+
+$ helm --kube-context k3d-yotta list -A
+NAME          	NAMESPACE   	REVISION	UPDATED                                	STATUS  	CHART                        	APP VERSION
+cert-manager  	cert-manager	3       	2026-12-07 15:31:07.115096 +0530 IST   	deployed	cert-manager-v1.19.4         	v1.19.4    
+monitoring    	monitoring  	2       	2026-12-07 15:31:25.840371 +0530 IST   	deployed	kube-prometheus-stack-87.19.2	v0.92.1    
+traefik       	kube-system 	1       	2026-12-07 07:39:55.056097721 +0000 UTC	deployed	traefik-39.0.701+up39.0.7    	v3.6.12    
+traefik-crd   	kube-system 	1       	2026-12-07 07:39:42.022533381 +0000 UTC	deployed	traefik-crd-39.0.701+up39.0.7	v3.6.12    
+user1         	user1       	5       	2026-12-07 23:01:27.078577 +0530 IST   	deployed	tenant-site-1.0.0            	1.0.0      
+user1-baseline	user1       	2       	2026-12-07 15:34:04.135129 +0530 IST   	deployed	tenant-baseline-1.0.0        	1.0.0      
+user2         	user2       	4       	2026-12-07 22:56:30.915628 +0530 IST   	deployed	tenant-site-1.0.0            	1.0.0      
+user2-baseline	user2       	2       	2026-12-07 15:34:06.301679 +0530 IST   	deployed	tenant-baseline-1.0.0        	1.0.0      
+user3         	user3       	3       	2026-12-07 17:56:05.414659 +0530 IST   	deployed	tenant-site-1.0.0            	1.0.0      
+user3-baseline	user3       	2       	2026-12-07 15:34:08.217883 +0530 IST   	deployed	tenant-baseline-1.0.0        	1.0.0      
+

@@ -1,0 +1,24 @@
+$ curl -sS --resolve user1.example.com:443:127.0.0.1 --cacert /Users/velotio/Desktop/Yotta-assignment/platform/certs/ca.crt -w \nHTTP %{http_code}  TLS-verify=%{ssl_verify_result} (0 = valid)\n https://user1.example.com/api/info
+{"pod":"user1-7b67df9f7c-7n4jj","tenant":"user1","time":"2026-12-07T17:42:16.304237+00:00","title":"User One's Bakery","version":"sha-a9a4e61"}
+
+HTTP 200  TLS-verify=0 (0 = valid)
+
+$ curl -sS -o /dev/null --resolve user1.example.com:80:127.0.0.1 -w http://%{url_effective} -> HTTP %{http_code} redirect to %{redirect_url}\n http://user1.example.com/
+http://http://user1.example.com/ -> HTTP 301 redirect to https://user1.example.com/
+
+$ curl -sS --resolve user2.example.com:443:127.0.0.1 --cacert /Users/velotio/Desktop/Yotta-assignment/platform/certs/ca.crt -w \nHTTP %{http_code}  TLS-verify=%{ssl_verify_result} (0 = valid)\n https://user2.example.com/api/info
+{"pod":"user2-7894f98dc6-w7dc7","tenant":"user2","time":"2026-12-07T17:42:16.376402+00:00","title":"User Two's Portfolio","version":"sha-6048284"}
+
+HTTP 200  TLS-verify=0 (0 = valid)
+
+$ curl -sS -o /dev/null --resolve user2.example.com:80:127.0.0.1 -w http://%{url_effective} -> HTTP %{http_code} redirect to %{redirect_url}\n http://user2.example.com/
+http://http://user2.example.com/ -> HTTP 301 redirect to https://user2.example.com/
+
+$ curl -sS --resolve user3.example.com:443:127.0.0.1 --cacert /Users/velotio/Desktop/Yotta-assignment/platform/certs/ca.crt -w \nHTTP %{http_code}  TLS-verify=%{ssl_verify_result} (0 = valid)\n https://user3.example.com/api/info
+{"pod":"user3-6848585b87-t24qq","tenant":"user3","time":"2026-12-07T17:42:16.447729+00:00","title":"User Three's Blog","version":"sha-a9a4e61"}
+
+HTTP 200  TLS-verify=0 (0 = valid)
+
+$ curl -sS -o /dev/null --resolve user3.example.com:80:127.0.0.1 -w http://%{url_effective} -> HTTP %{http_code} redirect to %{redirect_url}\n http://user3.example.com/
+http://http://user3.example.com/ -> HTTP 301 redirect to https://user3.example.com/
+

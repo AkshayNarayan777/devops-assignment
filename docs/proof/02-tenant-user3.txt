@@ -1,0 +1,67 @@
+$ kubectl --context k3d-yotta get all -n user3
+NAME                         READY   STATUS    RESTARTS   AGE
+pod/user3-6848585b87-5rrj6   1/1     Running   0          5h16m
+pod/user3-6848585b87-t24qq   1/1     Running   0          5h16m
+
+NAME            TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+service/user3   ClusterIP   10.43.26.104   <none>        80/TCP    9h
+
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/user3   2/2     2            2           9h
+
+NAME                               DESIRED   CURRENT   READY   AGE
+replicaset.apps/user3-6848585b87   2         2         2       5h16m
+replicaset.apps/user3-694d9b647b   0         0         0       7h37m
+replicaset.apps/user3-8466d848fb   0         0         0       9h
+
+NAME                                        REFERENCE          TARGETS                        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/user3   Deployment/user3   cpu: 1%/60%, memory: 44%/80%   2         4         2          9h
+
+$ kubectl --context k3d-yotta get ingress,certificate -n user3
+NAME                              CLASS     HOSTS               ADDRESS      PORTS     AGE
+ingress.networking.k8s.io/user3   traefik   user3.example.com   172.28.0.3   80, 443   9h
+
+NAME                                    READY   SECRET      AGE
+certificate.cert-manager.io/user3-tls   True    user3-tls   9h
+
+$ kubectl --context k3d-yotta get hpa,pdb -n user3
+NAME                                        REFERENCE          TARGETS                        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/user3   Deployment/user3   cpu: 1%/60%, memory: 44%/80%   2         4         2          9h
+
+NAME                               MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/user3   1               N/A               1                     9h
+
+$ kubectl --context k3d-yotta get networkpolicy -n user3
+NAME                             POD-SELECTOR                                                                                          AGE
+allow-dns-egress                 <none>                                                                                                9h
+default-deny-all                 <none>                                                                                                9h
+user3-allow-ingress-controller   app.kubernetes.io/component=web,app.kubernetes.io/instance=user3,app.kubernetes.io/name=tenant-site   9h
+user3-allow-kafka-egress         app.kubernetes.io/instance=user3,app.kubernetes.io/name=tenant-site                                   9h
+user3-allow-prometheus           app.kubernetes.io/component=web,app.kubernetes.io/instance=user3,app.kubernetes.io/name=tenant-site   9h
+
+$ kubectl --context k3d-yotta describe resourcequota -n user3
+Name:                              tenant-quota
+Namespace:                         user3
+Resource                           Used   Hard
+--------                           ----   ----
+count/ingresses.networking.k8s.io  1      10
+limits.cpu                         600m   3
+limits.memory                      384Mi  2Gi
+persistentvolumeclaims             0      0
+pods                               2      10
+requests.cpu                       200m   1
+requests.memory                    192Mi  1Gi
+services                           1      5
+services.loadbalancers             0      0
+services.nodeports                 0      0
+
+$ kubectl --context k3d-yotta get limitrange -n user3 -o wide
+NAME              CREATED AT
+tenant-defaults   2026-12-07T07:46:27Z
+
+$ helm --kube-context k3d-yotta history user3 -n user3
+REVISION	UPDATED                 	STATUS    	CHART            	APP VERSION	DESCRIPTION     
+1       	Mon Dec  7 13:16:29 2026	superseded	tenant-site-1.0.0	1.0.0      	Install complete
+2       	Mon Dec  7 15:35:01 2026	superseded	tenant-site-1.0.0	1.0.0      	Upgrade complete
+3       	Mon Dec  7 17:56:05 2026	deployed  	tenant-site-1.0.0	1.0.0      	Upgrade complete
+
